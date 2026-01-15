@@ -1,6 +1,5 @@
 namespace BotaSamuelLab7;
 using BotaSamuelLab7.Models;
-using BotaSamuelLab7.Data;
 
 public partial class ProductPage : ContentPage
 {

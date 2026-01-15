@@ -2,33 +2,34 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BotaSamuelLab7.ListPage"
-              xmlns:local="clr-namespace:BotaSamuelLab7"
+             xmlns:local="clr-namespace:BotaSamuelLab7"
              Title="ListPage">
     <StackLayout Margin="20">
         <Editor Placeholder="Enter the description of the shopping list"
-             Text="{Binding Description}" 
-             HeightRequest="50">
+                Text="{Binding Description}" 
+                HeightRequest="50">
             <Editor.Behaviors>
-            <local:ValidationBehaviour />
+                <local:ValidationBehaviour />
             </Editor.Behaviors>
-</Editor>
+        </Editor>
+        <Picker x:Name="ShopPicker" Title="Enter Shop Name"/>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Button Text="Save"
-             Clicked="OnSaveButtonClicked" />
+                    Clicked="OnSaveButtonClicked" />
             <Button Grid.Column="1"
-             Text="Delete"
-             Clicked="OnDeleteButtonClicked"/>
+                    Text="Delete"
+                    Clicked="OnDeleteButtonClicked"/>
         </Grid>
         <ListView x:Name="listView" Margin="20">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <TextCell Detail="{Binding Description}" />
                 </DataTemplate>
-                </ListView.ItemTemplat>
+            </ListView.ItemTemplate>
         </ListView>
         <Button Text="Add/Choose Item to buy" MaximumWidthRequest="300"
                 Clicked="OnChooseButtonClicked"/>

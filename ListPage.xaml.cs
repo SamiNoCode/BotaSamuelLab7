@@ -1,5 +1,7 @@
 namespace BotaSamuelLab7;
 using BotaSamuelLab7.Models;
+using System;
+using Microsoft.Maui.Controls;
 public partial class ListPage : ContentPage
 {
 	public ListPage()
@@ -21,6 +23,11 @@ public partial class ListPage : ContentPage
     {
         var slist = (ShopList)BindingContext;
         slist.Date = DateTime.UtcNow;
+        
+        // Save selected shop to shopping list
+        Shop selectedShop = (ShopPicker.SelectedItem as Shop);
+        slist.ShopID = selectedShop.ID;
+        
         await App.Database.SaveShopListAsync(slist);
         await Navigation.PopAsync();
     }
@@ -34,6 +41,11 @@ public partial class ListPage : ContentPage
     {
         base.OnAppearing();
         var shopl = (ShopList)BindingContext;
+
+        // Populate ShopPicker with shops from database
+        var items = await App.Database.GetShopsAsync();
+        ShopPicker.ItemsSource = (System.Collections.IList)items;
+        ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
 
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
     }
